@@ -8,8 +8,8 @@ import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.FloatSliderControllerBuilder;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
 
 /**
  * Baut den YACL-Options-Screen fuer Perpetual Snow.
@@ -31,13 +31,13 @@ public final class PerpetualSnowScreen {
 	private PerpetualSnowScreen() {}
 
 	/** Uebersetzungsschluessel-Praefix fuer eine Option. */
-	private static Text key(String id) {
-		return Text.translatable("perpetualsnow.option." + id);
+	private static Component key(String id) {
+		return Component.translatable("perpetualsnow.option." + id);
 	}
 
 	private static OptionDescription desc(String id) {
 		return OptionDescription.createBuilder()
-			.text(Text.translatable("perpetualsnow.option." + id + ".desc"))
+			.text(Component.translatable("perpetualsnow.option." + id + ".desc"))
 			.build();
 	}
 
@@ -66,21 +66,21 @@ public final class PerpetualSnowScreen {
 
 	public static Screen create(Screen parent) {
 		return YetAnotherConfigLib.createBuilder()
-			.title(Text.translatable("perpetualsnow.title"))
+			.title(Component.translatable("perpetualsnow.title"))
 
 			// ================= Tab 1: General =================
 			.category(ConfigCategory.createBuilder()
-				.name(Text.translatable("perpetualsnow.category.general"))
+				.name(Component.translatable("perpetualsnow.category.general"))
 				.option(toggle("enabled", true,
 					() -> PerpetualSnow.enabled, v -> PerpetualSnow.enabled = v))
 				.build())
 
 			// ================= Tab 2: Perpetual Snow =================
 			.category(ConfigCategory.createBuilder()
-				.name(Text.translatable("perpetualsnow.category.snow"))
+				.name(Component.translatable("perpetualsnow.category.snow"))
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("perpetualsnow.group.dimensions"))
+					.name(Component.translatable("perpetualsnow.group.dimensions"))
 					.option(toggle("overworld", true,
 						() -> PerpetualSnow.overworld, v -> PerpetualSnow.overworld = v))
 					.option(toggle("nether", false,
@@ -90,7 +90,7 @@ public final class PerpetualSnowScreen {
 					.build())
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("perpetualsnow.group.appearance"))
+					.name(Component.translatable("perpetualsnow.group.appearance"))
 					.option(slider("amount", 0.35F, 0.0F, 1.0F, 0.05F,
 						() -> PerpetualSnow.amount, v -> PerpetualSnow.amount = v))
 					.option(slider("flakeSize", 1.0F, 0.2F, 3.0F, 0.1F,
@@ -100,7 +100,7 @@ public final class PerpetualSnowScreen {
 					.build())
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("perpetualsnow.group.motion"))
+					.name(Component.translatable("perpetualsnow.group.motion"))
 					.option(slider("fallSpeed", 1.0F, 0.2F, 3.0F, 0.1F,
 						() -> PerpetualSnow.fallSpeed, v -> PerpetualSnow.fallSpeed = v))
 					.option(slider("drift", 1.0F, 0.0F, 3.0F, 0.1F,
@@ -108,7 +108,7 @@ public final class PerpetualSnowScreen {
 					.build())
 
 				.group(OptionGroup.createBuilder()
-					.name(Text.translatable("perpetualsnow.group.environment"))
+					.name(Component.translatable("perpetualsnow.group.environment"))
 					.option(toggle("noSkyDarken", true,
 						() -> PerpetualSnow.noSkyDarken, v -> PerpetualSnow.noSkyDarken = v))
 					.option(toggle("muteRainSounds", true,

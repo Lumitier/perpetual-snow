@@ -1,0 +1,45 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "Apache-2.0"
+issueTrackerURL = "https://github.com/Lumitier/perpetual-snow/issues"
+
+[[mods]]
+modId = "perpetualsnow"
+version = "${version}"
+displayName = "Perpetual Snow"
+displayURL = "https://modrinth.com/mod/perpetual-snow"
+iconFile = "assets/perpetualsnow/icon.png"
+authors = "Lumitier"
+description = "Client-side mod for permanent snowfall - independent of weather, biome and server. Works inside closed PvP arenas."
+
+[[mixins]]
+config = "perpetualsnow.mixins.json"
+
+[[dependencies.perpetualsnow]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.perpetualsnow]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,26.4)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.perpetualsnow]]
+modId = "lumilib"
+type = "required"
+versionRange = "[2.3.0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.perpetualsnow]]
+modId = "yet_another_config_lib_v3"
+type = "required"
+versionRange = "[3.8,)"
+ordering = "NONE"
+side = "CLIENT"
+

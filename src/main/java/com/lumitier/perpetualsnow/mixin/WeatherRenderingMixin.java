@@ -1,12 +1,13 @@
 package com.lumitier.perpetualsnow.mixin;
 
 import com.lumitier.perpetualsnow.PerpetualSnow;
+import net.minecraft.client.renderer.WeatherEffectRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.minecraft.client.render.WeatherRendering;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
-import net.minecraft.world.biome.Biome;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -28,15 +29,15 @@ import org.spongepowered.asm.mixin.injection.At;
  * Regengeraeusche sind damit ohnehin aus. muteRainSounds ist dadurch faktisch
  * schon erfuellt; ein eigener Sound-Hook waere toter Code.
  */
-@Mixin(WeatherRendering.class)
+@Mixin(WeatherEffectRenderer.class)
 public abstract class WeatherRenderingMixin {
 
 	// --- 1) Menge/Dichte + Gate ---------------------------------------
 	@ModifyExpressionValue(
-		method = "buildPrecipitationPieces",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getRainGradient(F)F")
+		method = "extractRenderState",
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getRainLevel(F)F")
 	)
-	private float perpetualsnow$forceAmount(float original, World world) {
+	private float perpetualsnow$forceAmount(float original, ClientLevel world) {
 		if (!active(world)) {
 			return original;
 		}
@@ -64,20 +65,25 @@ public abstract class WeatherRenderingMixin {
 	// einen Wert zurueckgibt, tut @ModifyExpressionValue dasselbe und ist
 	// stapelbar: mehrere Mods veraendern den Wert nacheinander.
 	@ModifyExpressionValue(
-		method = "buildPrecipitationPieces",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getTopY(Lnet/minecraft/world/Heightmap$Type;II)I")
+		method = "extractRenderState",
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I")
 	)
-	private int perpetualsnow$lowerTopY(int original, World world) {
+	private int perpetualsnow$lowerTopY(int original, ClientLevel world) {
 		if (!PerpetualSnow.active() || !PerpetualSnow.snowThroughBarriers || !active(world)) {
 			return original;
 		}
 		// Weit unter dem Spieler -> Schnee-Fenster wird camY +/- Radius, Decke egal.
-		return world.getBottomY();
+		return world.getMinY();
 	}
 
 	// --- 2) immer SNOW ------------------------------------------------
-	@ModifyReturnValue(method = "getPrecipitationAt", at = @At("RETURN"))
-	private Biome.Precipitation perpetualsnow$forceSnow(Biome.Precipitation original, World world, BlockPos pos) {
+	// 26.3: Die Abfrage steckt jetzt in ClientLevel und wird aus
+	// extractRenderState aufgerufen (vorher eigene Methode im Renderer).
+	@ModifyExpressionValue(
+		method = "extractRenderState",
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getPrecipitationAt(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;")
+	)
+	private Biome.Precipitation perpetualsnow$forceSnow(Biome.Precipitation original, ClientLevel world) {
 		if (!active(world)) {
 			return original;
 		}
@@ -90,8 +96,8 @@ public abstract class WeatherRenderingMixin {
 	// Original unveraendert. World ist hier nicht im Scope, daher nur globaler
 	// enabled-Check (Dimension wird bereits in build/getPrecipitation gefiltert:
 	// ist die Dimension aus, gibt es keine snowPieces, also kein Aufruf hierher).
-	@ModifyReturnValue(method = "createSnowPiece", at = @At("RETURN"))
-	private WeatherRendering.Piece perpetualsnow$shapeSnow(WeatherRendering.Piece p) {
+	@ModifyReturnValue(method = "createSnowColumnInstance", at = @At("RETURN"))
+	private WeatherEffectRenderer.ColumnInstance perpetualsnow$shapeSnow(WeatherEffectRenderer.ColumnInstance p) {
 		if (!PerpetualSnow.active()) {
 			return p;
 		}
@@ -106,13 +112,13 @@ public abstract class WeatherRenderingMixin {
 		// Schnee wuerde dunkel/unsichtbar. pack(15,15) = volle Helligkeit.
 		int light = p.lightCoords();
 		if (PerpetualSnow.fullBright) {
-			light = net.minecraft.client.render.LightmapTextureManager.pack(15, 15);
+			light = net.minecraft.util.LightCoordsUtil.pack(15, 15);
 		}
 
 		if (newU == p.uOffset() && newV == p.vOffset() && light == p.lightCoords()) {
 			return p;
 		}
-		return new WeatherRendering.Piece(p.x(), p.z(), p.bottomY(), p.topY(), newU, newV, light);
+		return new WeatherEffectRenderer.ColumnInstance(p.x(), p.z(), p.bottomY(), p.topY(), newU, newV, light);
 	}
 
 	// --- 4) Deckkraft -------------------------------------------------
@@ -121,8 +127,8 @@ public abstract class WeatherRenderingMixin {
 	// Greift fuer Regen UND Schnee-Pieces; da wir nur Schnee erzeugen, praktisch
 	// nur Schnee. Mod inaktiv -> unveraendert.
 	@ModifyExpressionValue(
-		method = "renderPieces",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/util/math/ColorHelper;getWhite(F)I")
+		method = "prepareInstances",
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;white(F)I")
 	)
 	private int perpetualsnow$opacity(int originalColor) {
 		if (!PerpetualSnow.active()) {
@@ -155,7 +161,7 @@ public abstract class WeatherRenderingMixin {
 	// Injection -> das ist der Verdaechtige, dann stelle ich auf @Redirect des
 	// Array-Loads mit Index um.
 	@ModifyExpressionValue(
-		method = "renderPieces",
+		method = "prepareInstances",
 		at = @At(value = "CONSTANT", args = "floatValue=2.0", ordinal = 0),
 		require = 0
 	)
@@ -164,7 +170,7 @@ public abstract class WeatherRenderingMixin {
 	}
 
 	@ModifyExpressionValue(
-		method = "renderPieces",
+		method = "prepareInstances",
 		at = @At(value = "CONSTANT", args = "floatValue=2.0", ordinal = 1),
 		require = 0
 	)
@@ -185,14 +191,14 @@ public abstract class WeatherRenderingMixin {
 	}
 
 	// -----------------------------------------------------------------
-	private static boolean active(World world) {
+	private static boolean active(Level world) {
 		if (!PerpetualSnow.active() || world == null) {
 			return false;
 		}
-		var key = world.getRegistryKey();
-		if (key == World.OVERWORLD) return PerpetualSnow.overworld;
-		if (key == World.NETHER)    return PerpetualSnow.nether;
-		if (key == World.END)       return PerpetualSnow.end;
+		var key = world.dimension();
+		if (key == Level.OVERWORLD) return PerpetualSnow.overworld;
+		if (key == Level.NETHER)    return PerpetualSnow.nether;
+		if (key == Level.END)       return PerpetualSnow.end;
 		return PerpetualSnow.overworld; // modded/unbekannt: wie Overworld
 	}
 }
