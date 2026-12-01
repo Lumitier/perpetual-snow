@@ -5,9 +5,7 @@ import com.lumitier.lumilib.api.LumiMod;
 import com.lumitier.lumilib.api.SettingsPage;
 import com.lumitier.perpetualsnow.PerpetualSnow;
 import com.lumitier.perpetualsnow.config.PerpetualSnowScreen;
-import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.text.Text;
+import net.minecraft.network.chat.Component;
 
 /**
  * Anmeldung bei LumiLib.
@@ -32,21 +30,16 @@ public final class LumiLibCompat {
 	private LumiLibCompat() {}
 
 	public static void register() {
-		ModContainer container = FabricLoader.getInstance()
-			.getModContainer(PerpetualSnow.MOD_ID).orElse(null);
-
-		String version = container == null ? ""
-			: container.getMetadata().getVersion().getFriendlyString();
-		String name = container == null ? "Perpetual Snow"
-			: container.getMetadata().getName();
-		String summary = container == null ? ""
-			: container.getMetadata().getDescription();
+		
+		String version = com.lumitier.lumilib.Platform.version(PerpetualSnow.MOD_ID).orElse("");
+		String name = com.lumitier.lumilib.Platform.name(PerpetualSnow.MOD_ID).orElse("Perpetual Snow");
+		String summary = com.lumitier.lumilib.Platform.description(PerpetualSnow.MOD_ID).orElse("");
 
 		LumiLibApi.register(new LumiMod(
 			PerpetualSnow.MOD_ID,
-			Text.literal(name),
+			Component.literal(name),
 			version,
-			Text.literal(summary),
+			Component.literal(summary),
 			// Kein eigenes Sprite - LumiLib nimmt das Icon aus dem Jar.
 			null,
 			// Der bestehende YACL-Bildschirm. Sobald LumiLib Schieberegler

@@ -1,21 +1,17 @@
 package com.lumitier.perpetualsnow.config;
 
-import com.terraformersmc.modmenu.api.ConfigScreenFactory;
-import com.terraformersmc.modmenu.api.ModMenuApi;
+
 
 /**
- * Haengt den YACL-Screen ans Zahnrad in der Mod-Menu-Liste.
- *
- * Verifiziert gegen ModMenu-API:
- *   interface ModMenuApi { ConfigScreenFactory<?> getModConfigScreenFactory(); }
- *   interface ConfigScreenFactory<S extends Screen> { S create(Screen parent); }
- *
- * Registriert ueber den Entrypoint "modmenu" in fabric.mod.json.
+ * NeoForge: Mod Menu gibt es hier nicht. Der Bildschirm, den Mod Menu auf
+ * Fabric oeffnet, kommt hier ueber "Konfigurieren" in NeoForges Mod-Liste.
  */
-public final class ModMenuIntegration implements ModMenuApi {
+public final class ModMenuIntegration {
 
-	@Override
-	public ConfigScreenFactory<?> getModConfigScreenFactory() {
-		return PerpetualSnowScreen::create;
+	private ModMenuIntegration() {}
+
+	public static net.minecraft.client.gui.screens.Screen create(net.minecraft.client.gui.screens.Screen parent) {
+		java.util.function.UnaryOperator<net.minecraft.client.gui.screens.Screen> f = PerpetualSnowScreen::create;
+		return f.apply(parent);
 	}
 }
