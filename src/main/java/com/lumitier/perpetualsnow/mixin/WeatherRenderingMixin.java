@@ -33,7 +33,9 @@ public abstract class WeatherRenderingMixin {
 
 	// --- 1) Menge/Dichte + Gate ---------------------------------------
 	@ModifyExpressionValue(
-		method = "buildPrecipitationPieces",
+		// 1.21.8: Die Regenstaerke wird in renderPrecipitation gelesen,
+		// nicht in buildPrecipitationPieces (das kam erst mit 1.21.9).
+		method = "renderPrecipitation(Lnet/minecraft/world/World;Lnet/minecraft/client/render/VertexConsumerProvider;IFLnet/minecraft/util/math/Vec3d;)V",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;getRainGradient(F)F")
 	)
 	private float perpetualsnow$forceAmount(float original, World world) {

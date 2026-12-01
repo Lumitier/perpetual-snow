@@ -1,0 +1,7 @@
+accessWidener v2 named
+
+# 1.21.8: WeatherRendering.Piece ist hier noch paketprivat (ab 1.21.9
+# oeffentlich). Der Mixin gibt veraenderte Schneeflocken-Stuecke zurueck und
+# braucht dafuer Typ und Konstruktor.
+accessible class net/minecraft/client/render/WeatherRendering$Piece
+accessible method net/minecraft/client/render/WeatherRendering$Piece <init> (IIIIFFI)V

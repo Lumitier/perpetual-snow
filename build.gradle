@@ -37,6 +37,10 @@ repositories {
 	maven { url = 'https://maven.quiltmc.org/repository/release' }
 }
 
+loom {
+	accessWidenerPath = file("src/main/resources/perpetualsnow.accesswidener")
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
@@ -55,17 +59,17 @@ dependencies {
 
 	// YACL (Config-UI) + Mod Menu (Zahnrad in der Mod-Liste).
 	// Bezug ueber den Modrinth-Maven per Projekt-Slug:Versions-ID
-	//   yacl    Projekt-ID 1eAoo2KR, Version-ID pHWDw3Vc = 3.8.2+1.21.11-fabric
-	//   modmenu Projekt-ID mOgUt4GM, Version-ID cLkYaVuL = 17.0.1
+	//   yacl    Projekt-ID 1eAoo2KR, Version-ID iPLhsWMM = 3.8.2+1.21.6-fabric
+	//   modmenu Projekt-ID mOgUt4GM, Version-ID ku5NivOP = 15.0.2
 	// (verifiziert ueber die Modrinth-API am 2026-10-27)
-	modImplementation "maven.modrinth:yacl:pHWDw3Vc"
-	modImplementation "maven.modrinth:modmenu:cLkYaVuL"
+	modImplementation "maven.modrinth:yacl:iPLhsWMM"
+	modImplementation "maven.modrinth:modmenu:ku5NivOP"
 
 	// LumiLib: ab dieser Version PFLICHT (fabric.mod.json), aber
 	// NICHT mitbuendeln. Der Nutzer installiert sie einmal, nicht
 	// fuenfmal in fuenf Jars.
-	modCompileOnly "com.lumitier.lumilib:lumilib:1.5.4"
-	modLocalRuntime "com.lumitier.lumilib:lumilib:1.5.4"
+	modCompileOnly "com.lumitier.lumilib:lumilib:2.3.0"
+	modLocalRuntime "com.lumitier.lumilib:lumilib:2.3.0"
 
 	// YACLs eigene Laufzeit-Abhaengigkeit: quilt-parsers (json+gson). Der
 	// Modrinth-Maven liefert sie nicht mit -> hier explizit, und via include()
@@ -103,3 +107,5 @@ jar {
 		rename { "${it}_${project.archives_base_name}" }
 	}
 }
+
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ["-Xmaxerrs", "5000"] }
