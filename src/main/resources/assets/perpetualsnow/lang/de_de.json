@@ -32,5 +32,12 @@
   "perpetualsnow.group.appearance": "Aussehen",
   "perpetualsnow.group.motion": "Bewegung",
   "perpetualsnow.group.environment": "Umgebung",
-  "perpetualsnow.group.general": "Allgemein"
+  "perpetualsnow.group.general": "Allgemein",
+  "perpetualsnow.option.season": "Wann es schneit",
+  "perpetualsnow.option.season.desc": "Immer, nur im Winter (Dezember bis Februar) oder nur über die Feiertage (1. Dezember bis 6. Jänner). Richtet sich nach dem Datum deines PCs.",
+  "perpetualsnow.option.season.always": "Immer",
+  "perpetualsnow.option.season.winter": "Winter",
+  "perpetualsnow.option.season.holidays": "Feiertage",
+  "perpetualsnow.option.tint": "Farbe des Schnees",
+  "perpetualsnow.option.tint.desc": "Farbe der Flocken. Weiß ist Vanilla."
 }

@@ -45,10 +45,32 @@ public final class PerpetualSnow {
 	 */
 	public static volatile boolean serverDisabled = false;
 
-	/** Wirkt die Mod gerade? Eigener Schalter UND der Server muessen es erlauben. */
+	/** Wirkt die Mod gerade? Eigener Schalter, der Server UND die Jahreszeit muessen es erlauben. */
 	public static boolean active() {
-		return enabled && !serverDisabled;
+		return enabled && !serverDisabled && inSeason();
 	}
+
+	/** Wann es schneit: 0 immer, 1 nur im Winter (Dez-Feb), 2 nur ueber die Feiertage (1.12.-6.1.). */
+	public static volatile int season = 0;
+
+	public static final String[] SEASONS = {"always", "winter", "holidays"};
+
+	/** Nach dem Datum dieses PCs - kein Server, keine Spielzeit. */
+	public static boolean inSeason() {
+		return inSeason(season, java.time.LocalDate.now());
+	}
+
+	static boolean inSeason(int mode, java.time.LocalDate d) {
+		int m = d.getMonthValue();
+		return switch (mode) {
+			case 1 -> m == 12 || m == 1 || m == 2;
+			case 2 -> m == 12 || (m == 1 && d.getDayOfMonth() <= 6);
+			default -> true;
+		};
+	}
+
+	/** Farbe der Flocken (RGB, Deckkraft regelt opacity). Weiss = Vanilla. */
+	public static volatile int tint = 0xFFFFFFFF;
 
 	/** Schnee in der Overworld. */
 	public static volatile boolean overworld = true;
@@ -126,6 +148,8 @@ public final class PerpetualSnow {
 		fallSpeed = clamp(fallSpeed, 0.2F, 3.0F);
 		drift     = clamp(drift, 0.0F, 3.0F);
 		opacity   = clamp(opacity, 0.1F, 1.0F);
+		season    = Math.max(0, Math.min(SEASONS.length - 1, season));
+		tint     |= 0xFF000000;
 	}
 
 	// ------------------------------------------------------------------
@@ -142,6 +166,8 @@ public final class PerpetualSnow {
 	private static final class Data {
 		boolean enabled, overworld, nether, end, noSkyDarken, muteRainSounds, snowThroughBarriers, fullBright;
 		float amount, flakeSize, fallSpeed, drift, opacity;
+		// Seit 2.1.0. Objekte, damit alte Dateien ohne die Felder die Standardwerte behalten.
+		Integer season, tint;
 	}
 
 	public static void load() {
@@ -164,6 +190,8 @@ public final class PerpetualSnow {
 						fallSpeed = d.fallSpeed;
 						drift = d.drift;
 						opacity = d.opacity;
+						season = d.season != null ? d.season : 0;
+						tint = d.tint != null ? d.tint : 0xFFFFFFFF;
 					}
 				}
 			}
@@ -195,6 +223,8 @@ public final class PerpetualSnow {
 			d.fallSpeed = fallSpeed;
 			d.drift = drift;
 			d.opacity = opacity;
+			d.season = season;
+			d.tint = tint;
 			try (Writer w = Files.newBufferedWriter(p)) {
 				GSON.toJson(d, w);
 			}

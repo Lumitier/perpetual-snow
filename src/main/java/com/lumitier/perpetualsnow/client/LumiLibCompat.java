@@ -84,6 +84,8 @@ public final class LumiLibCompat {
 			.section("general")
 				.toggle("enabled",
 					() -> PerpetualSnow.enabled, v -> PerpetualSnow.enabled = v, true)
+				.choice("season", PerpetualSnow.SEASONS,
+					() -> PerpetualSnow.season, v -> PerpetualSnow.season = v, 0)
 			.section("dimensions")
 				.toggle("overworld",
 					() -> PerpetualSnow.overworld, v -> PerpetualSnow.overworld = v, true)
@@ -98,6 +100,8 @@ public final class LumiLibCompat {
 					() -> PerpetualSnow.flakeSize, v -> PerpetualSnow.flakeSize = v, 1.0F)
 				.slider("opacity", 0.1F, 1.0F, 0.05F,
 					() -> PerpetualSnow.opacity, v -> PerpetualSnow.opacity = v, 1.0F)
+				.color("tint",
+					() -> PerpetualSnow.tint, v -> PerpetualSnow.tint = v | 0xFF000000, 0xFFFFFFFF)
 			.section("motion")
 				.slider("fallSpeed", 0.2F, 3.0F, 0.1F,
 					() -> PerpetualSnow.fallSpeed, v -> PerpetualSnow.fallSpeed = v, 1.0F)

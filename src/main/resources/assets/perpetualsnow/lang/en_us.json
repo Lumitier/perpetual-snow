@@ -32,5 +32,12 @@
   "perpetualsnow.group.appearance": "Appearance",
   "perpetualsnow.group.motion": "Motion",
   "perpetualsnow.group.environment": "Environment",
-  "perpetualsnow.group.general": "General"
+  "perpetualsnow.group.general": "General",
+  "perpetualsnow.option.season": "When it snows",
+  "perpetualsnow.option.season.desc": "Always, only in winter (December to February) or only over the holidays (1 December to 6 January). Goes by your PC's date.",
+  "perpetualsnow.option.season.always": "Always",
+  "perpetualsnow.option.season.winter": "Winter",
+  "perpetualsnow.option.season.holidays": "Holidays",
+  "perpetualsnow.option.tint": "Snow colour",
+  "perpetualsnow.option.tint.desc": "Colour of the flakes. White is vanilla."
 }
