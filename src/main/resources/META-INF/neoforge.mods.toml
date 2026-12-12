@@ -12,6 +12,9 @@ logoFile = "assets/perpetualsnow/icon.png"
 authors = "Lumitier"
 description = "Client-side mod for permanent snowfall - independent of weather, biome and server. Works inside closed PvP arenas."
 
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+
 [[mixins]]
 config = "perpetualsnow.mixins.json"
 
