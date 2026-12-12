@@ -18,23 +18,16 @@ config = "perpetualsnow.mixins.json"
 [[dependencies.perpetualsnow]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.11,)"
+versionRange = "[21.8,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.perpetualsnow]]
 modId = "minecraft"
 type = "required"
-versionRange = "[1.21.11,1.21.12)"
+versionRange = "[1.21.8,1.21.9)"
 ordering = "NONE"
 side = "BOTH"
-
-[[dependencies.perpetualsnow]]
-modId = "lumilib"
-type = "required"
-versionRange = "[2.3.0,)"
-ordering = "NONE"
-side = "CLIENT"
 
 [[dependencies.perpetualsnow]]
 modId = "yet_another_config_lib_v3"

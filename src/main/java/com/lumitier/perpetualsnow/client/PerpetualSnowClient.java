@@ -22,16 +22,5 @@ public class PerpetualSnowClient {
 		com.lumitier.perpetualsnow.PerpetualSnow.load();
 		LOGGER.info("[Perpetual Snow] geladen - Dauerschnee aktiv, Config bereit.");
 
-		// LumiLib ist optional - deshalb erst fragen, dann anfassen.
-		// Der Fang um Throwable ist Absicht: LumiLib hat einen eigenen
-		// Versionsrhythmus. Aendert sich dort etwas, soll DIESE Mod
-		// weiterlaufen und nur nicht im Hub auftauchen.
-		if (com.lumitier.lumilib.Platform.isModLoaded("lumilib")) {
-			try {
-				LumiLibCompat.register();
-			} catch (Throwable t) {
-				LOGGER.warn("[Perpetual Snow] LumiLib-Anmeldung fehlgeschlagen.", t);
-			}
-		}
 	}
 }

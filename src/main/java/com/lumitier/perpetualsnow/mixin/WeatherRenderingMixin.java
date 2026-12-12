@@ -33,7 +33,9 @@ public abstract class WeatherRenderingMixin {
 
 	// --- 1) Menge/Dichte + Gate ---------------------------------------
 	@ModifyExpressionValue(
-		method = "extractRenderState",
+		// 1.21.8: Die Regenstaerke wird in render() gelesen; extractRenderState
+		// gibt es erst ab 1.21.9.
+		method = "render(Lnet/minecraft/world/level/Level;Lnet/minecraft/client/renderer/MultiBufferSource;IFLnet/minecraft/world/phys/Vec3;)V",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getRainLevel(F)F")
 	)
 	private float perpetualsnow$forceAmount(float original, Level world) {
@@ -64,7 +66,7 @@ public abstract class WeatherRenderingMixin {
 	// einen Wert zurueckgibt, tut @ModifyExpressionValue dasselbe und ist
 	// stapelbar: mehrere Mods veraendern den Wert nacheinander.
 	@ModifyExpressionValue(
-		method = "extractRenderState",
+		method = "collectColumnInstances",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getHeight(Lnet/minecraft/world/level/levelgen/Heightmap$Types;II)I")
 	)
 	private int perpetualsnow$lowerTopY(int original, Level world) {
