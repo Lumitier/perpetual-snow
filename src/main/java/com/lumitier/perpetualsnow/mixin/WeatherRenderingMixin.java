@@ -121,7 +121,7 @@ public abstract class WeatherRenderingMixin {
 		return new WeatherEffectRenderer.ColumnInstance(p.x(), p.z(), p.bottomY(), p.topY(), newU, newV, light);
 	}
 
-	// --- 4) Deckkraft -------------------------------------------------
+	// --- 4) Deckkraft und Farbe ---------------------------------------
 	// In renderPieces ist 'j' der Alpha-Float, der an ColorHelper.getWhite(j)
 	// geht. Wir multiplizieren ihn mit der Deckkraft, bevor die Farbe gebaut wird.
 	// Greift fuer Regen UND Schnee-Pieces; da wir nur Schnee erzeugen, praktisch
@@ -135,14 +135,16 @@ public abstract class WeatherRenderingMixin {
 			return originalColor;
 		}
 		float op = PerpetualSnow.clamp(PerpetualSnow.opacity, 0.1F, 1.0F);
-		if (op >= 1.0F) {
+		int rgb = PerpetualSnow.tint & 0x00FFFFFF;
+		if (op >= 1.0F && rgb == 0x00FFFFFF) {
 			return originalColor;
 		}
 		// ARGB: Alpha ist das oberste Byte. Nur Alpha skalieren.
 		int a = (originalColor >>> 24) & 0xFF;
 		a = Math.round(a * op);
 		if (a < 0) a = 0; else if (a > 255) a = 255;
-		return (a << 24) | (originalColor & 0x00FFFFFF);
+		// Farbe der Flocken: Vanilla liefert Weiss, also einfach ersetzen.
+		return (a << 24) | rgb;
 	}
 
 	// --- 5) Flockengroesse --------------------------------------------
