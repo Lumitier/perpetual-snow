@@ -63,7 +63,7 @@ dependencies {
 	// LumiLib: ab dieser Version PFLICHT (fabric.mod.json), aber
 	// NICHT mitbuendeln. Der Nutzer installiert sie einmal, nicht
 	// fuenfmal in fuenf Jars.
-	compileOnly "com.lumitier.lumilib:lumilib:2.3.0"
+	compileOnly "com.lumitier.lumilib:lumilib:2.4.0-beta.1"
 
 	// YACLs eigene Laufzeit-Abhaengigkeit: quilt-parsers (json+gson). Der
 	// Modrinth-Maven liefert sie nicht mit -> hier explizit, und via include()
