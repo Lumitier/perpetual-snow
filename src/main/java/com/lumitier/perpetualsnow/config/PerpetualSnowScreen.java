@@ -7,6 +7,8 @@ import dev.isxander.yacl3.api.OptionDescription;
 import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
+import dev.isxander.yacl3.api.controller.ColorControllerBuilder;
+import dev.isxander.yacl3.api.controller.CyclingListControllerBuilder;
 import dev.isxander.yacl3.api.controller.FloatSliderControllerBuilder;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -73,6 +75,14 @@ public final class PerpetualSnowScreen {
 				.name(Component.translatable("perpetualsnow.category.general"))
 				.option(toggle("enabled", true,
 					() -> PerpetualSnow.enabled, v -> PerpetualSnow.enabled = v))
+				.option(Option.<Integer>createBuilder()
+					.name(key("season"))
+					.description(desc("season"))
+					.binding(0, () -> PerpetualSnow.season, v -> PerpetualSnow.season = v)
+					.controller(opt -> CyclingListControllerBuilder.create(opt)
+						.values(0, 1, 2)
+						.formatValue(v -> Component.translatable("perpetualsnow.option.season." + PerpetualSnow.SEASONS[v])))
+					.build())
 				.build())
 
 			// ================= Tab 2: Perpetual Snow =================
@@ -97,6 +107,14 @@ public final class PerpetualSnowScreen {
 						() -> PerpetualSnow.flakeSize, v -> PerpetualSnow.flakeSize = v))
 					.option(slider("opacity", 1.0F, 0.1F, 1.0F, 0.05F,
 						() -> PerpetualSnow.opacity, v -> PerpetualSnow.opacity = v))
+					.option(Option.<java.awt.Color>createBuilder()
+						.name(key("tint"))
+						.description(desc("tint"))
+						.binding(java.awt.Color.WHITE,
+							() -> new java.awt.Color(PerpetualSnow.tint & 0xFFFFFF),
+							v -> PerpetualSnow.tint = 0xFF000000 | (v.getRGB() & 0xFFFFFF))
+						.controller(ColorControllerBuilder::create)
+						.build())
 					.build())
 
 				.group(OptionGroup.createBuilder()
