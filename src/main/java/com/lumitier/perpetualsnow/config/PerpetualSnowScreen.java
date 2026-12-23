@@ -127,10 +127,6 @@ public final class PerpetualSnowScreen {
 
 				.group(OptionGroup.createBuilder()
 					.name(Text.translatable("perpetualsnow.group.environment"))
-					.option(toggle("noSkyDarken", true,
-						() -> PerpetualSnow.noSkyDarken, v -> PerpetualSnow.noSkyDarken = v))
-					.option(toggle("muteRainSounds", true,
-						() -> PerpetualSnow.muteRainSounds, v -> PerpetualSnow.muteRainSounds = v))
 					.option(toggle("throughCeilings", true,
 						() -> PerpetualSnow.snowThroughBarriers, v -> PerpetualSnow.snowThroughBarriers = v))
 					.option(toggle("fullBright", true,

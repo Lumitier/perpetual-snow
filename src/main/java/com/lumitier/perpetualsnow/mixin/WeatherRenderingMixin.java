@@ -25,8 +25,7 @@ import org.spongepowered.asm.mixin.injection.At;
  *
  * Hinweis Regengeraeusche: Da getPrecipitationAt durch uns IMMER SNOW liefert,
  * laeuft Vanillas Regen-Partikel-/Sound-Zweig (der auf == RAIN prueft) nie ->
- * Regengeraeusche sind damit ohnehin aus. muteRainSounds ist dadurch faktisch
- * schon erfuellt; ein eigener Sound-Hook waere toter Code.
+ * Regengeraeusche sind damit ohnehin aus, ganz ohne eigene Option.
  */
 @Mixin(WeatherRendering.class)
 public abstract class WeatherRenderingMixin {

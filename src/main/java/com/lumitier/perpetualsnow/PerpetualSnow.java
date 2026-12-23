@@ -97,12 +97,6 @@ public final class PerpetualSnow {
 	/** Deckkraft/Alpha (0.1..1.0), 1.0 = voll. */
 	public static volatile float opacity = 1.0F;
 
-	/** Himmel/Nebel bei Pseudo-Wetter NICHT abdunkeln. */
-	public static volatile boolean noSkyDarken = true;
-
-	/** Regengeraeusche stummschalten. */
-	public static volatile boolean muteRainSounds = true;
-
 	/**
 	 * Durch Barrier-Bloecke schneien (PvP). Viele PvP-Server spannen eine
 	 * Barrier-Decke (oder Light-Bloecke) ueber die Arena. Vanilla erzeugt Schnee
@@ -164,7 +158,7 @@ public final class PerpetualSnow {
 
 	/** Reines Daten-Transferobjekt fuer JSON. */
 	private static final class Data {
-		boolean enabled, overworld, nether, end, noSkyDarken, muteRainSounds, snowThroughBarriers, fullBright;
+		boolean enabled, overworld, nether, end, snowThroughBarriers, fullBright;
 		float amount, flakeSize, fallSpeed, drift, opacity;
 		// Seit 2.1.0. Objekte, damit alte Dateien ohne die Felder die Standardwerte behalten.
 		Integer season, tint;
@@ -181,8 +175,6 @@ public final class PerpetualSnow {
 						overworld = d.overworld;
 						nether = d.nether;
 						end = d.end;
-						noSkyDarken = d.noSkyDarken;
-						muteRainSounds = d.muteRainSounds;
 						snowThroughBarriers = d.snowThroughBarriers;
 						fullBright = d.fullBright;
 						amount = d.amount;
@@ -214,8 +206,6 @@ public final class PerpetualSnow {
 			d.overworld = overworld;
 			d.nether = nether;
 			d.end = end;
-			d.noSkyDarken = noSkyDarken;
-			d.muteRainSounds = muteRainSounds;
 			d.snowThroughBarriers = snowThroughBarriers;
 			d.fullBright = fullBright;
 			d.amount = amount;

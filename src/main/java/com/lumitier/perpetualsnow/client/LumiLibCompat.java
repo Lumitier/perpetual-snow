@@ -108,10 +108,6 @@ public final class LumiLibCompat {
 				.slider("drift", 0.0F, 3.0F, 0.1F,
 					() -> PerpetualSnow.drift, v -> PerpetualSnow.drift = v, 1.0F)
 			.section("environment")
-				.toggle("noSkyDarken",
-					() -> PerpetualSnow.noSkyDarken, v -> PerpetualSnow.noSkyDarken = v, true)
-				.toggle("muteRainSounds",
-					() -> PerpetualSnow.muteRainSounds, v -> PerpetualSnow.muteRainSounds = v, true)
 				.toggle("throughCeilings",
 					() -> PerpetualSnow.snowThroughBarriers,
 					v -> PerpetualSnow.snowThroughBarriers = v, true)

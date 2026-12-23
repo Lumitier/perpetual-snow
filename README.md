@@ -23,7 +23,7 @@ Every setting applies instantly, no restart needed.
 | General     | Mod on/off, Overworld / Nether / The End individually |
 | Appearance  | Amount & density, flake size, opacity |
 | Motion      | Fall speed, sideways drift |
-| Environment | Don't darken the sky, mute rain sounds, **snow everywhere (through ceilings)**, fully lit snow |
+| Environment | **snow everywhere (through ceilings)**, fully lit snow |
 
 Available in **English** and **German** — the screen follows your game
 language.
